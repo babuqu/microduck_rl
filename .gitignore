@@ -18,6 +18,11 @@ wandb
 logs
 agents
 
+# IDE 内部版本控制/浏览数据库（体积大，不应入库）
+.vscode/browse.vc.db
+.vscode/browse.vc.db-shm
+.vscode/browse.vc.db-wal
+
 *.pch
 nohup.out
 *.onnx
