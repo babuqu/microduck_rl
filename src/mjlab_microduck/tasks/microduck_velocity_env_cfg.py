@@ -679,15 +679,15 @@ def make_microduck_velocity_env_cfg(
     # 为 actor 的观测组 —— 这是策略（Actor）网络实际能看到的观测（
     # 通常带噪声、模拟真实传感器）
     #其中名为 base_lin_vel 的观测项，即 base linear velocity，
-    #机器人基座（躯干）在世界坐标系下的线速度​
+    #机器人基座（躯干）在世界坐标系下的线速度​ 删除线速度观测项
     del cfg.observations["actor"].terms["base_lin_vel"]
     # mjlab 1.3.0 默认给 actor/critic 两组都加 height_scan 项（地形射线扫描）。
     # microduck 没有装这种机身地形传感器，两组都删掉（对齐 microban）。
     # mjlab 1.3.0 adds a height_scan term (terrain ray scan) to both groups by
     # default. The microduck has no such body-mounted terrain sensor for the
     # policy, so drop it from both (mirrors microban).
-    del cfg.observations["actor"].terms["height_scan"]  # 删除 actor 的 height_scan（microduck 不用机身地形扫描）
-    del cfg.observations["critic"].terms["height_scan"]  # 同样删除 critic 的 height_scan
+    del cfg.observations["actor"].terms["height_scan"]  # 删除 actor 的 height_scan（microduck 不用机身地形扫描） 不用地形扫描
+    del cfg.observations["critic"].terms["height_scan"]  # 同样删除 critic 的 height_scan 不用地形扫描
 
     # 仅把 base_lin_vel 加给 critic（特权信息）
     # (Add base_lin_vel to critic only (privileged information))
